@@ -1,0 +1,32 @@
+# AI models and downloaded tools (very large)
+/models/
+/hf/
+/torch/
+/llama/
+/downloads/
+*.7z
+*.zip
+*.whl
+*.gguf
+*.safetensors
+
+# Your own ads, pictures and job data
+/ads/
+/data/
+/outputs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Website
+node_modules/
+/web/.next*/
+/web/next-env.d.ts
+*.tsbuildinfo
+
+# Local settings and secrets
+/.claude/
+.env
+.env.*

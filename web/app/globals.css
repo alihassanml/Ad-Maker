@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  /* Only 4 font sizes in the whole app: sm, base, xl, 3xl. Do not add another one. */
+  --text-3xl: 2rem;
+  --color-ink: #0d1514;
+  --color-soft: #56605e;
+  --color-line: #dde1e0;
+  --color-mist: #f4f6f5;
+  --color-bad: #b3261e;
+  --color-good: #0f6b55;
+  --animate-flow: flow .7s linear infinite;
+  --animate-sweep: sweep 1.5s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes flow { to { background-position: 0 12px; } }
+  @keyframes sweep { from { translate: -100% 0; } to { translate: 400% 0; } }
+  @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-white font-sans text-base text-ink antialiased; }
+  h1, h2, h3 { @apply font-semibold leading-tight text-balance; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-good; }
+  button:not(:disabled), [role="switch"], select:not(:disabled) { @apply cursor-pointer; }
+}
+
+@layer components {
+  /* One column for the header, the messages and the input, so their left and right edges always line up. */
+  .column { @apply mx-auto w-full max-w-3xl px-4 sm:px-6; }
+  /* Gallery and Settings use the whole width, with the same side space as the top bar. */
+  .page-body { @apply min-h-0 w-full flex-1 overflow-y-auto px-4 py-6 sm:px-6; }
+
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-ink px-5 font-semibold text-white no-underline hover:bg-ink/85 disabled:cursor-default disabled:bg-soft/50; }
+  .btn-quiet { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-mist px-3.5 text-sm text-ink no-underline hover:bg-line aria-expanded:bg-line aria-pressed:bg-line disabled:cursor-default disabled:opacity-50; }
+  /* The buttons in the top bar. */
+  .btn-bar { @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-line bg-white px-3.5 text-sm font-semibold text-ink no-underline hover:bg-mist max-sm:w-10 max-sm:px-0; }
+  .btn-bar-main { @apply border-ink bg-ink text-white hover:bg-ink/85; }
+  .btn-icon { @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full; }
+  /* The small actions under a video: only an icon, the name shows on hover. */
+  .btn-tool { @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full text-soft no-underline hover:bg-mist hover:text-ink aria-expanded:bg-mist aria-expanded:text-ink; }
+
+  .field { @apply mt-4 block text-sm text-soft; }
+  .field > input, .field > select, .field > textarea {
+    @apply mt-1.5 block min-h-11 w-full rounded-lg border border-line bg-white px-3 py-2 text-base text-ink focus:border-ink focus:outline-1 focus:outline-ink;
+  }
+  .note { @apply mt-3 text-sm text-soft; }
+
+  /* The grey shapes that stand in for the video while it is made. */
+  .skeleton { @apply animate-shimmer bg-mist; background-image: linear-gradient(100deg, transparent 35%, #ffffff 50%, transparent 65%); background-size: 200% 100%; }
+  /* The part of the pipeline line that leads on from the running step. */
+  .flow-line { @apply animate-flow; background-image: repeating-linear-gradient(180deg, var(--color-good) 0 6px, transparent 6px 12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

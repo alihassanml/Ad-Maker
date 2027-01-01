@@ -1,0 +1,46 @@
+BIG FILES - plain download links (about 45 GB)
+Save ALL of them into one folder:  D:\ai\downloads   (same drive as AI_MODELS, see SETUP.md step 2)
+File names do not matter: the setup script finds each file by its exact size.
+
+== PyTorch with GPU (3 files, about 3 GB) ==
+https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp311-cp311-win_amd64.whl
+https://download-r2.pytorch.org/whl/cu132/torchvision-0.29.2%2Bcu132-py3-none-win_amd64.whl
+https://download-r2.pytorch.org/whl/cu132/torchaudio-2.11.1%2Bcu132-py3-none-win_amd64.whl
+
+
+== Z-Image Turbo ==
+https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/resolve/main/text_encoder/model-00001-of-00003.safetensors?download=true      (3.69 GB)
+https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/resolve/main/text_encoder/model-00002-of-00003.safetensors?download=true      (3.71 GB)
+https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/resolve/main/text_encoder/model-00003-of-00003.safetensors?download=true      (0.09 GB)
+https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/resolve/main/vae/diffusion_pytorch_model.safetensors?download=true      (0.16 GB)
+https://huggingface.co/jayn7/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-Q4_K_M.gguf?download=true      (4.64 GB)
+
+== Wan 2.2 5B ==
+https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/text_encoder/model-00001-of-00003.safetensors?download=true      (4.60 GB)
+https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/text_encoder/model-00002-of-00003.safetensors?download=true      (4.64 GB)
+https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/text_encoder/model-00003-of-00003.safetensors?download=true      (1.34 GB)
+https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/resolve/main/vae/diffusion_pytorch_model.safetensors?download=true      (2.63 GB)
+https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF/resolve/main/Wan2.2-TI2V-5B-Q8_0.gguf?download=true      (5.03 GB)
+
+== Stable Audio (log in to huggingface.co in the browser and accept the license first) ==
+https://huggingface.co/stabilityai/stable-audio-open-1.0/resolve/main/transformer/diffusion_pytorch_model.safetensors?download=true      (3.94 GB)
+https://huggingface.co/stabilityai/stable-audio-open-1.0/resolve/main/vae/diffusion_pytorch_model.safetensors?download=true      (0.58 GB)
+https://huggingface.co/stabilityai/stable-audio-open-1.0/resolve/main/text_encoder/model.safetensors?download=true      (0.41 GB)
+
+== Whisper ==
+https://huggingface.co/openai/whisper-large-v3-turbo/resolve/main/model.safetensors?download=true      (1.51 GB)
+
+== Audio8 ==
+https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air/resolve/main/model.safetensors?download=true      (1.12 GB)
+https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air/resolve/main/codec.pth?download=true      (1.26 GB)
+
+== Qwen3.5 4B (script writer) ==
+https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf?download=true      (2.55 GB)
+
+== llama.cpp (runs Qwen) - pick the file yourself ==
+Open https://github.com/ggml-org/llama.cpp/releases  -> newest release -> Assets
+Download the file whose name ends with:  bin-win-vulkan-x64.zip   (small, works on NVIDIA, no extra files)
+Unzip it to D:\ai\llama
+: no CUDA Toolkit. Your driver (610.88) is enough, PyTorch brings its own CUDA.
+Everything else is small and is fetched by: download_all.py (configs, Libra, tiny-voca, NeuTTS)
+in SETUP.md step 9.
